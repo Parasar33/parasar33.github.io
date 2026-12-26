@@ -26,14 +26,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate env config
-        run: |
-          cat > public/env.js <<'EOF'
-          window.__ENV = { WEB3FORMS_KEY: "${{ secrets.WEB3FORMS_KEY }}" };
-          EOF
-
       - name: Build with Vite
         run: npm run build
+        env:
+          VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
