@@ -1,0 +1,140 @@
+.item {
+  border-bottom: 1px solid var(--line-strong);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.visible {
+  animation: in 0.5s var(--ease) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 200px 86px 32px;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 12px;
+  isolation: isolate;
+  transition: color 0.3s var(--ease);
+}
+
+/* Ink wipe on hover */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--solid);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease);
+}
+
+.row:hover,
+.row:focus-visible {
+  color: var(--on-solid);
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.rev,
+.stack,
+.kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.rev {
+  color: var(--signal-text);
+}
+
+.main {
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: transform 0.35s var(--ease);
+}
+
+.row:hover .rev,
+.row:focus-visible .rev {
+  color: var(--signal);
+}
+
+.row:hover .name {
+  transform: translateX(10px);
+}
+
+.summary {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.stack {
+  color: var(--mute);
+}
+
+.row:hover .summary,
+.row:hover .stack {
+  color: var(--on-solid-mute);
+}
+
+.kind {
+  justify-self: start;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10px;
+}
+
+.arrow {
+  font-size: 22px;
+  justify-self: end;
+  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.row:hover .arrow {
+  color: var(--signal);
+  transform: translate(3px, -3px);
+}
+
+@keyframes in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr) 70px 24px;
+  }
+  .stack {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    gap: 12px;
+    padding: 18px 4px;
+  }
+  .kind,
+  .summary {
+    display: none;
+  }
+}

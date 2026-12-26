@@ -1,0 +1,140 @@
+.rail {
+  position: fixed;
+  z-index: 40;
+  top: var(--bar-h);
+  bottom: 0;
+  left: 0;
+  width: var(--rail-w);
+  border-right: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.track {
+  position: absolute;
+  top: 56px;
+  bottom: 56px;
+  left: 36px;
+  width: 1px;
+}
+
+.line,
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  background: repeating-linear-gradient(to bottom, var(--line-strong) 0 4px, transparent 4px 8px);
+}
+
+.fill {
+  width: 2px;
+  left: -0.5px;
+  background: var(--signal);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translate(-5px, -50%);
+  padding: 6px 8px 6px 0;
+  text-align: left;
+}
+
+.dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.label {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.num {
+  opacity: 0.6;
+}
+
+.marker:hover .label {
+  color: var(--fg);
+  transform: translateX(3px);
+}
+
+.passed .dot {
+  background: var(--bar);
+  border-color: var(--bar);
+}
+
+.active .dot {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.active .label {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cube {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--signal);
+  box-shadow:
+    0 0 0 5px var(--signal-soft),
+    0 0 24px 4px var(--signal-soft);
+  will-change: transform;
+}
+
+.hint {
+  position: absolute;
+  left: 20px;
+  right: 12px;
+  bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+
+.hint kbd {
+  display: inline-block;
+  margin-right: 3px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  font-family: inherit;
+  color: var(--fg);
+}
+
+@media (max-width: 960px) {
+  .rail {
+    display: none;
+  }
+}

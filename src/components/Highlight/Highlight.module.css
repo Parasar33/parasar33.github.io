@@ -1,0 +1,5 @@
+.mark {
+  background: var(--signal);
+  color: var(--on-signal);
+  padding: 0 0.06em;
+}

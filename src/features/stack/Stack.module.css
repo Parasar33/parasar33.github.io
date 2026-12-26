@@ -1,0 +1,153 @@
+.term {
+  background: var(--term-bg);
+  color: var(--term-fg);
+  border: 1px solid var(--term-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  box-shadow: 10px 10px 0 var(--signal);
+  overflow-x: auto;
+}
+
+.chrome {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(238, 235, 228, 0.14);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(238, 235, 228, 0.5);
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px 12px;
+}
+
+.dollar {
+  color: var(--signal);
+}
+
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.switch button {
+  padding: 2px 9px;
+  border: 1px solid rgba(238, 235, 228, 0.22);
+  color: rgba(238, 235, 228, 0.65);
+  transition: all 0.2s var(--ease);
+}
+
+.switch button:hover {
+  border-color: var(--term-fg);
+  color: var(--term-fg);
+}
+
+.switch button.on {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+  font-weight: 700;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 7px 20px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  font-weight: 400;
+  color: rgba(238, 235, 228, 0.45);
+}
+
+.table tbody tr {
+  opacity: 0;
+}
+
+.in .table tbody tr {
+  animation: line 0.32s var(--ease) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+.table tbody tr:hover {
+  background: rgba(238, 235, 228, 0.06);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.mute {
+  color: rgba(238, 235, 228, 0.5);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.daily {
+  color: #4ade80;
+}
+
+.regular {
+  color: #facc15;
+}
+
+.past {
+  color: rgba(238, 235, 228, 0.45);
+}
+
+.meter {
+  color: var(--signal);
+  letter-spacing: 0.1em;
+}
+
+.summary {
+  padding: 14px 20px 18px;
+  border-top: 1px solid rgba(238, 235, 228, 0.14);
+  color: rgba(238, 235, 228, 0.5);
+}
+
+@keyframes line {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hideSm {
+    display: none;
+  }
+  .table th,
+  .table td {
+    padding: 7px 14px;
+  }
+}

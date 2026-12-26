@@ -1,0 +1,75 @@
+.waterfall {
+  --cols: minmax(190px, 280px) minmax(0, 1fr) 88px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+
+.axis {
+  position: relative;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.tick::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 1px;
+  height: 9999px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.nowTick {
+  position: absolute;
+  right: 0;
+  color: var(--signal-text);
+}
+
+.right {
+  text-align: right;
+}
+
+.waterfall {
+  position: relative;
+  overflow: hidden;
+}
+
+.note {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* Child rows read this to animate their bars once the section is in view. */
+.in {
+  --reveal: 1;
+}
+
+@media (max-width: 760px) {
+  .waterfall {
+    --cols: 1fr 64px;
+  }
+  .header .axis {
+    display: none;
+  }
+}

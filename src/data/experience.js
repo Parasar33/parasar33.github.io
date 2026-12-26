@@ -1,0 +1,90 @@
+// Spans render as a tracing waterfall. `end: null` means still running.
+export const AXIS_START = '2024-05';
+
+export const EXPERIENCE = [
+  {
+    id: 'cdk',
+    service: 'cdk-global.svc',
+    org: 'CDK Global',
+    role: 'Associate Software Engineer',
+    location: 'Pune, IN · on-site',
+    start: '2025-03',
+    end: null,
+    children: [
+      {
+        id: 'cdk-ase',
+        service: 'backend.ase',
+        org: 'CDK Global',
+        role: '.NET Backend Associate Software Engineer',
+        location: 'Pune, IN · on-site',
+        start: '2026-06',
+        end: null,
+        events: [
+          'Maintain and extend microservices built on ASP.NET Core',
+          'Design and implement RESTful APIs and backend features',
+          'Optimize database queries and application performance',
+        ],
+        tags: ['ASP.NET Core', 'C#', 'AWS RDS', 'Harness', 'Microservices'],
+      },
+      {
+        id: 'cdk-intern',
+        service: 'sde.intern',
+        org: 'CDK Global',
+        role: 'SDE Intern',
+        location: 'Pune, IN · on-site',
+        start: '2025-03',
+        end: '2026-05',
+        events: [
+          'Built AI/ML models for automotive data analysis and prediction',
+          'Shipped full-stack features with React.js and .NET Core APIs',
+          'Integrated RESTful APIs behind responsive UIs',
+        ],
+        tags: ['.NET Core', 'React', 'Python', 'ML', 'SQL'],
+      },
+    ],
+  },
+  {
+    id: 'outlier',
+    service: 'outlier.ai',
+    org: 'Outlier',
+    role: 'AI/ML Model Trainer',
+    location: 'Remote',
+    start: '2024-12',
+    end: '2025-06',
+    events: [
+      'Produced high-quality training data for large language models',
+      'Evaluated model output for quality and correctness',
+    ],
+    tags: ['AI/ML', 'NLP', 'Evaluation'],
+  },
+  {
+    id: 'infosys',
+    service: 'infosys.springboard',
+    org: 'Infosys Springboard',
+    role: 'Java Project Intern',
+    location: 'Remote',
+    start: '2024-10',
+    end: '2024-12',
+    events: [
+      'Built a sports performance analysis app on Spring Boot',
+      'Added data visualisation with React.js',
+      'Tuned MySQL queries for faster reads',
+    ],
+    tags: ['Spring Boot', 'React', 'MySQL', 'Hibernate'],
+  },
+  {
+    id: 'aone',
+    service: 'aone.tech',
+    org: 'Aone Technologies',
+    role: 'Java Developer Intern',
+    location: 'Remote',
+    start: '2024-05',
+    end: '2024-08',
+    events: [
+      'Built a warehouse management system with Java and JDBC',
+      'Exposed RESTful APIs for system integration',
+      'Implemented client engagement tracking',
+    ],
+    tags: ['Java', 'JDBC', 'REST', 'MySQL'],
+  },
+];

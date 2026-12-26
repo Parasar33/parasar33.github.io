@@ -1,0 +1,89 @@
+.hop {
+  position: relative;
+  padding: clamp(80px, 12vw, 160px) var(--gutter) clamp(64px, 8vw, 120px);
+}
+
+/* Section rule draws left-to-right when the request arrives */
+.hop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease);
+}
+
+.in::before {
+  transform: scaleX(1);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+
+.index {
+  color: var(--signal-text);
+  font-weight: 700;
+}
+
+.title {
+  margin: 20px 0 clamp(40px, 6vw, 72px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7.2vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+}
+
+.title em {
+  color: var(--fg-2);
+}
+
+.head,
+.title {
+  opacity: 0;
+  transform: translateY(0.4em);
+}
+
+.title {
+  clip-path: inset(-0.3em -0.2em 100% -0.2em);
+}
+
+.in .head {
+  animation: rise 0.7s var(--ease) both;
+}
+
+.in .title {
+  animation:
+    rise 0.9s var(--ease) 0.08s both,
+    unclip 0.9s var(--ease) 0.08s both;
+}
+
+.body {
+  max-width: 1240px;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes unclip {
+  to {
+    clip-path: inset(-0.3em -0.2em -0.3em -0.2em);
+  }
+}

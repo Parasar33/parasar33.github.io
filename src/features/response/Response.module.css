@@ -1,0 +1,125 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  min-height: 50vh;
+}
+
+.headers {
+  padding: 0 0 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--fg-2);
+  white-space: pre-wrap;
+}
+
+.status {
+  font-size: 15px;
+  color: var(--fg);
+}
+
+.status b {
+  color: var(--ok);
+}
+
+.links {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 20px;
+  gap: 14px;
+  align-items: baseline;
+  padding: 18px 0;
+  transition: padding 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.link:hover {
+  padding-left: 12px;
+  color: var(--signal-text);
+}
+
+.key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.go {
+  font-family: var(--font-mono);
+  justify-self: end;
+}
+
+/* Scroll reveal: the response "arrives" — headers, then links one by one, then the form. */
+.headers,
+.item,
+.right {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.in .headers,
+.in .item,
+.in .right {
+  animation: arrive 0.6s var(--ease) both;
+}
+
+.in .item {
+  animation-delay: calc(120ms + var(--i) * 70ms);
+}
+
+.in .right {
+  animation-delay: 220ms;
+}
+
+@keyframes arrive {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .link {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    grid-template-areas: 'key go' 'value go';
+    gap: 4px 12px;
+  }
+  .key {
+    grid-area: key;
+  }
+  .value {
+    grid-area: value;
+  }
+  .go {
+    grid-area: go;
+    align-self: center;
+  }
+}

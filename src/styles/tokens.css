@@ -1,0 +1,86 @@
+/* Semantic tokens. Components only use these names, never raw colours,
+   so each theme can decide every role independently (no blind inversion). */
+:root {
+  color-scheme: light;
+
+  --bg: #eeebe4;
+  --bg-2: #e4e0d6;
+  --surface: #eeebe4;
+  --fg: #111110;
+  --fg-2: #3b3934;
+  --mute: #67625a;
+  --line: rgba(17, 17, 16, 0.07);
+  --line-strong: rgba(17, 17, 16, 0.2);
+  --rule: #111110;
+
+  /* Filled controls: resume, active filters, send, row hover */
+  --solid: #111110;
+  --on-solid: #eeebe4;
+  --on-solid-mute: rgba(238, 235, 228, 0.6);
+
+  /* Terminal-style blocks stay dark in both themes */
+  --term-bg: #111110;
+  --term-fg: #eeebe4;
+  --term-border: transparent;
+
+  /* Waterfall bars */
+  --bar: #111110;
+  --bar-2: #3b3934;
+
+  --shadow: #111110;
+  --signal: #ff4719;
+  /* Orange used as small text needs more depth on light paper (AA) */
+  --signal-text: #c2330c;
+  --signal-soft: rgba(255, 71, 25, 0.16);
+  --on-signal: #111110;
+  --ok: #1d7a43;
+  --ok-glow: rgba(29, 122, 67, 0.18);
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --bar-h: 44px;
+  --rail-w: 184px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #161512;
+  --bg-2: #1f1e1a;
+  --surface: #1b1a17;
+  --fg: #e3ddcf;
+  --fg-2: #b4ae9f;
+  --mute: #8f897b;
+  --line: rgba(227, 221, 207, 0.045);
+  --line-strong: rgba(227, 221, 207, 0.13);
+  --rule: rgba(227, 221, 207, 0.32);
+
+  --solid: #2a2924;
+  --on-solid: #e3ddcf;
+  --on-solid-mute: rgba(227, 221, 207, 0.55);
+
+  --term-bg: #0d0d0b;
+  --term-fg: #e3ddcf;
+  --term-border: rgba(227, 221, 207, 0.1);
+
+  --bar: #6b665a;
+  --bar-2: #4c4840;
+
+  --shadow: #050504;
+  --signal: #ff5a2e;
+  --signal-text: #ff5a2e;
+  --signal-soft: rgba(255, 90, 46, 0.2);
+  --on-signal: #111110;
+  --ok: #6cc28b;
+  --ok-glow: rgba(108, 194, 139, 0.2);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --rail-w: 0px;
+  }
+}
